@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Redirecionando...</title>
+</head>
+<body>
+<p>Redirecionando para o Hotdeal Control...</p>
+<script>
+  // Pega todos os parâmetros que o Mercado Livre devolveu (code, state, etc.)
+  // e repassa para o callback local, sem mexer em nada.
+  var params = window.location.search;
+  var destino = 'http://localhost:8000/mercadolivre/callback' + params;
+  window.location.replace(destino);
+</script>
+</body>
+</html>
