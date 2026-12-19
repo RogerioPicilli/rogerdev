@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Retornando ao sistema…</title>
+</head>
+<body>
+<p id="msg">Retornando ao sistema…</p>
+<script>
+    /*
+     * Página de retorno do OAuth do Mercado Livre para o Dores nas Plataformas rodando
+     * no computador do usuário. O Mercado Livre exige um endereço HTTPS público; esta
+     * página só repassa "code" e "state" para o sistema local, no mesmo
+     * navegador. Ela não grava nem envia nada para nenhum outro lugar.
+     *
+     * Ajuste DESTINO se o sistema local usar outro endereço (ex.: Laragon).
+     * Só endereços locais são aceitos.
+     */
+    var DESTINO = 'http://localhost:8001/integracoes/mercadolivre/retorno';
+
+    var destino = new URL(DESTINO);
+    var local = ['localhost', '127.0.0.1'].indexOf(destino.hostname) !== -1 || /\.test$/.test(destino.hostname);
+
+    if (!local) {
+        document.getElementById('msg').textContent = 'Destino inválido: esta página só repassa para o sistema local.';
+    } else {
+        var recebido = new URLSearchParams(window.location.search);
+        ['code', 'state', 'error', 'error_description'].forEach(function (chave) {
+            if (recebido.has(chave)) destino.searchParams.set(chave, recebido.get(chave));
+        });
+        // replace: o código não fica no histórico do navegador.
+        window.location.replace(destino.toString());
+    }
+</script>
+</body>
+</html>
