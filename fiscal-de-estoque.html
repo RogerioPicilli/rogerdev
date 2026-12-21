@@ -3,16 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fiscal de estoque · Dores nas Plataformas</title>
+    <title>Vigia · Fiscal de estoque</title>
     <meta name="description" content="Aplicativo interno, só de leitura, que confere o estoque próprio entre o Bling e os anúncios do Mercado Livre.">
-    <link rel="icon" href="img/fiscal-de-estoque.png">
+    <link rel="icon" href="img/vigia-icon.svg" type="image/svg+xml">
     <style>
         :root { --bg: #0f172a; --panel: #131d33; --line: #233150; --text: #e5e9f2; --muted: #9aa6bd; --accent: #22d3ee; }
         * { box-sizing: border-box; }
         body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
         main { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
         header { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
-        header img { width: 72px; height: 72px; border-radius: 16px; }
+        header img { width: 80px; height: 80px; object-fit: contain; }
         .eyebrow { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0; }
         h1 { font-size: 34px; line-height: 1.2; margin: 4px 0 0; }
         h2 { font-size: 20px; margin: 0 0 12px; }
@@ -28,10 +28,10 @@
 <body>
 <main>
     <header>
-        <img src="img/fiscal-de-estoque.png" alt="">
+        <img src="img/vigia-logo.png" alt="Logo do Vigia">
         <div>
-            <p class="eyebrow">Dores nas Plataformas</p>
-            <h1>Fiscal de estoque</h1>
+            <p class="eyebrow">Fiscal de estoque</p>
+            <h1>Vigia</h1>
         </div>
     </header>
 
@@ -48,6 +48,7 @@
             <li>Lê os anúncios ativos e pausados da conta e a quantidade disponível de cada um.</li>
             <li>Separa o estoque próprio do estoque no Full, que é gerido pelo Mercado Livre e não entra na conferência.</li>
             <li>Lê os produtos e o saldo do depósito escolhido no Bling.</li>
+            <li>Compara os dois saldos de tempos em tempos e avisa, na tela e por e-mail, quando o anunciado passa do saldo.</li>
             <li>Mostra tudo em telas internas, com a data e a hora de cada leitura.</li>
         </ul>
     </section>
